@@ -1,0 +1,7 @@
+out/
+*.class
+.idea/
+.vscode/
+.claude/
+.claude-flow/
+CLAUDE.md
