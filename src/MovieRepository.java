@@ -10,7 +10,9 @@ public class MovieRepository {
     private long nextId = 1L;
 
     public Movie salvar(Movie filme) {
-        return null;
+        filme.setId(nextId++);
+        filmes.put(filme.getId(), filme);
+        return filme;
     }
 
     public List<Movie> listarTodos() {
