@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 
 public class MenuHandler {
@@ -67,9 +68,73 @@ public class MenuHandler {
     }
 
     private void cadastrarFilme() {
+        System.out.println("--- Cadastrar filme ---");
+
+        String titulo = lerTextoObrigatorio("Título: ");
+        String diretor = lerTextoObrigatorio("Diretor: ");
+        int ano = lerInteiro("Ano de lançamento: ");
+        System.out.print("Gênero: ");
+        String genero = scanner.nextLine().trim();
+        double nota = lerNota("Nota (0 a 10): ");
+
+        Movie filme = new Movie(titulo, diretor, ano, genero, nota);
+        Movie salvo = repositorio.salvar(filme);
+
+        System.out.println("Filme cadastrado com ID " + salvo.getId());
     }
 
+    private String lerTextoObrigatorio(String mensagem) {
+        while(true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+            if (entrada.isEmpty()) {
+                System.out.println("Campo obrigatório. Tente novamente");
+            } else {
+                return entrada;
+            }
+        }
+    }
+
+    private int lerInteiro(String mensagem) {
+        while(true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+            try {
+                return Integer.parseInt(entrada);
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um número inteiro válido");
+            }
+        }
+    }
+
+    private double lerNota(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim().replace(',', '.');
+            try {
+                double nota = Double.parseDouble(entrada);
+                if (nota < 0.00 || nota > 10.0 ) {
+                    System.out.println("A nota deve ser entre 0 a 10");
+                } else {
+                    return nota ;
+                }
+            } catch ( NumberFormatException e) {
+                System.out.println("Digite uma nota válida (ex: 8)");
+            }
+        }
+    }
+
+
     private void listarFilmes() {
+        List<Movie> filmes = repositorio.listarTodos();
+
+        if (filmes.isEmpty()) {
+            System.out.println("Nenhum filme cadastrado.");
+        } else {
+            for (Movie f : filmes) {
+                System.out.println(f);
+            }
+        }
     }
 
     private void buscarFilme() {

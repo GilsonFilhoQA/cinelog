@@ -25,7 +25,7 @@ public class MovieRepository {
 
 
     public boolean atualizar(Movie filme) {
-        if(filmes.containsKey(filme.getId())){
+        if (filmes.containsKey(filme.getId())) {
             filmes.put(filme.getId(), filme);
             return true;
 
@@ -34,7 +34,7 @@ public class MovieRepository {
     }
 
     public boolean remover(Long id) {
-        if(filmes.containsKey(id)){
+        if (filmes.containsKey(id)) {
             filmes.remove(id);
             return true;
         }
