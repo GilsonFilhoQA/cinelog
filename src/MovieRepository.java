@@ -15,23 +15,33 @@ public class MovieRepository {
         return filme;
     }
 
-    public List<Movie> listarTodos() {
-        return new ArrayList<>();
+    public List<Movie> listarTodos() {  
+        return new ArrayList<>(filmes.values());
     }
 
     public Optional<Movie> buscarPorId(Long id) {
-        return Optional.empty();
+        return Optional.ofNullable(filmes.get(id));
     }
 
+
     public boolean atualizar(Movie filme) {
+        if(filmes.containsKey(filme.getId())){
+            filmes.put(filme.getId(), filme);
+            return true;
+
+        }
         return false;
     }
 
     public boolean remover(Long id) {
+        if(filmes.containsKey(id)){
+            filmes.remove(id);
+            return true;
+        }
         return false;
     }
 
     public boolean existePorId(Long id) {
-        return false;
+      return filmes.containsKey(id);
     }
 }
