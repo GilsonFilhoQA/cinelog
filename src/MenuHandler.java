@@ -1,5 +1,6 @@
 import java.util.List;
 import java.util.Scanner;
+import java.util.Optional;
 
 public class MenuHandler {
 
@@ -137,13 +138,131 @@ public class MenuHandler {
         }
     }
 
+    private Long lerLong(String mensagem) {
+        while(true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+            try {
+                return Long.parseLong(entrada);
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um ID numérico válido");
+            }
+        }
+    }
+
     private void buscarFilme() {
+      System.out.println("--- Buscar filme pelo ID ---");
+      Long id = lerLong("ID do filme: ");
+      
+      Optional<Movie> resultado = repositorio.buscarPorId(id);
+
+      if (resultado.isPresent()) {
+        System.out.println(resultado.get());
+      } else {
+        System.out.println("Filme não encontrado");
+      }
+
+    }
+
+    private  int lerInteiro(String mensagem, int valorAtual) {
+        while (true) {
+            System.out.print(mensagem + " [" + valorAtual + "]: ");
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.isEmpty()) {
+                return valorAtual;
+            }
+            try {
+                return Integer.parseInt(entrada);
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um número inteiro válido");
+            }
+        }
+    }
+
+    private double lerNota(String mensagem, Double valorAtual) {
+        while (true) {
+            System.out.print(mensagem + " [" + valorAtual + "]: ");
+            String entrada = scanner.nextLine().trim().replace(',', '.');
+
+            if (entrada.isEmpty()) {
+                return valorAtual;
+            }
+            try {
+                double nota = Double.parseDouble(entrada);
+                if (Double.isNaN(nota) || nota < 0.00 || nota > 10.0) {
+                    System.err.println("A nota deve estar entre 0 e 10");
+                } else {
+                    return nota;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Digite uma nota válida");
+            }
+        }
     }
 
     private void editarFilme() {
+        System.out.println("--- Editar filme ---");
+        Long id = lerLong("ID do filme: ");
+
+        Optional<Movie> resultado = repositorio.buscarPorId(id);
+
+        if (resultado.isPresent()) {
+            Movie filme = resultado.get();
+            System.out.println("Deixe em branco para manter o valor atual");
+
+            System.out.print("Título [" + filme.getTitulo() + "]: ");
+            String titulo = scanner.nextLine().trim();
+            if (!titulo.isEmpty()) {
+            filme.setTitulo(titulo);
+            }
+
+            System.out.print("Diretor [" + filme.getDiretor() + "]: ");
+            String diretor = scanner.nextLine().trim();
+            if (!diretor.isEmpty()) {
+            filme.setDiretor(diretor);
+                }
+            
+            System.out.print("Gênero [" + filme.getGenero() + "]: ");
+            String genero = scanner.nextLine().trim();
+            if (!genero.isEmpty()) {
+            filme.setGenero(genero);
+                }
+
+            filme.setAnoDeLancamento(lerInteiro("Ano de lançamento", filme.getAnoDeLancamento()));
+
+            filme.setNota((lerNota("Nota (0 a 10)", filme.getNota())));
+
+            repositorio.atualizar(filme);
+            System.out.println("Filme atualizado com sucesso ");
+        } else {
+            System.out.println("Filme não encontrado ");
+        }
+
     }
 
     private void removerFilme() {
+        System.out.println("--- Remover filme ---");
+        Long id = lerLong("ID do filme: ");
+
+        Optional<Movie> resultado = repositorio.buscarPorId(id);
+
+        if(resultado.isPresent()) {
+            Movie filme = resultado.get();
+            System.out.println(filme);
+            System.out.print("Confirma a remoção? (S/N): ");
+            String resposta = scanner.nextLine().trim();
+
+            if (resposta.equalsIgnoreCase("S")) {
+                repositorio.remover(id);
+                favoritosService.remover(id);
+                System.out.println("Filme removido com sucesso");
+            } else {
+                System.out.println("Remoção cancelada");
+            } 
+        } else {
+            System.out.println("Filme não encontrado");
+        }
     }
 
     private void verFavoritos() {
