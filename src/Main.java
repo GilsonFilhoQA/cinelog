@@ -5,7 +5,5 @@ public class Main {
         FavoritesService favoritosService = new FavoritesService(repositorio);
         MenuHandler menu = new MenuHandler(repositorio, favoritosService);
         menu.iniciar();
-
-        System.out.println("Programa finalizado.");
     }
 }
