@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 public class Movie {
 
     private Long id;
@@ -68,7 +70,7 @@ public class Movie {
 
     @Override
     public String toString() {
-        return String.format("[%d] %s (%d) | Diretor: %s | Gênero: %s | Nota: %.1f",
+        return String.format(Locale.US, "[%d] %s (%d) | Diretor: %s | Gênero: %s | Nota: %.1f",
                 id, titulo, anoDeLancamento, diretor, genero, nota);
     }
 }
